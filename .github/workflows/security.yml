@@ -1,0 +1,42 @@
+name: Security
+
+# Secret scan (gitleaks, full git history) and dependency audit (pip-audit on uv.lock).
+# Weekly run: new advisories appear against an unchanged lock file, so the audit must not
+# depend on a PR touching the dependencies.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "23 6 * * 1" # Mondays, 06:23 UTC
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # gitleaks scans every commit, not just the worktree
+      - name: Scan for secrets (gitleaks)
+        if: ${{ !cancelled() }}
+        run: |
+          docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f \
+            detect --source=/repo --redact --no-banner --verbose
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        if: ${{ !cancelled() }}
+      - name: Audit dependencies (pip-audit)
+        if: ${{ !cancelled() }}
+        # The export already lists every locked package, hence --no-deps. pylgbst is a git
+        # pin (see pyproject.toml), so pip-audit reports it as skipped: it has no PyPI version.
+        run: |
+          uv export --locked --no-hashes --no-emit-project --format requirements-txt > "$RUNNER_TEMP/requirements.txt"
+          uvx pip-audit==2.10.1 -r "$RUNNER_TEMP/requirements.txt" --no-deps --disable-pip --progress-spinner off

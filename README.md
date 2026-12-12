@@ -1,6 +1,13 @@
 # hubbit
 
-[![CI](https://github.com/intruder1912/hubbit/actions/workflows/ci.yml/badge.svg)](https://github.com/intruder1912/hubbit/actions/workflows/ci.yml)
+[![CI](https://github.com/intruder1912/hubbit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/intruder1912/hubbit/actions/workflows/ci.yml)
+[![Security](https://github.com/intruder1912/hubbit/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/intruder1912/hubbit/actions/workflows/security.yml)
+[![Latest release](https://img.shields.io/github/v/release/intruder1912/hubbit)](https://github.com/intruder1912/hubbit/releases/latest)
+[![License: MIT](https://img.shields.io/github/license/intruder1912/hubbit)](LICENSE)
+[![Python](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fintruder1912%2Fhubbit%2Fmain%2Fpyproject.toml&query=%24.project.requires-python&label=python&logo=python&logoColor=white&color=blue)](pyproject.toml)
+[![Platforms](https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey)](#quickstart)
+[![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json)](https://github.com/astral-sh/uv)
+[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
 
 > **Unofficial.** LEGO® and BOOST are trademarks of the LEGO Group, which does not sponsor,
 > authorize or endorse this project.
